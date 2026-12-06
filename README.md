@@ -1,6 +1,6 @@
-# AI Shuttle Designer — V3 Full-Stack Digital Twin (3D OpenFOAM CFD + 3D FEA + PrusaSlicer G-Code)
+# AI Shuttle Designer: V3 Full-Stack Digital Twin (3D OpenFOAM CFD + 3D FEA + PrusaSlicer G-Code)
 
-An autonomous multi-agent engineering research harness that spins up competing AI architects, specialists, continuous optimizers, and an **Adversarial Red-Team Critic** in a closed loop until it designs, certifies, and exports a **3D-printable badminton shuttlecock** that beats the **Yonex Mavis 350** on **aerodynamics**, **durability**, and **≥ 10× lower cost** — verified across **five independent physics & manufacturing engines** before printing a single gram of plastic:
+An autonomous multi-agent engineering research harness that spins up competing AI architects, specialists, continuous optimizers, and an **Adversarial Red-Team Critic** in a closed loop until it designs, certifies, and exports a **3D-printable badminton shuttlecock** that beats the **Yonex Mavis 350** on **aerodynamics**, **durability**, and **≥ 10× lower cost**, verified across **five independent physics & manufacturing engines** before printing a single gram of plastic:
 
 1. **6-Core ARM64 OpenFOAM `kOmegaSST` 3D Navier-Stokes CFD** (~440k cells directly on the exported `.stl`)
 2. **Real PrusaSlicer 2.9.7 Arachne G-Code Toolpath Verification** (exact extruded mass, fused hoop layers, 16-sector continuity, Random Z-seam XY balance, real retraction count & print time)
@@ -13,7 +13,7 @@ An autonomous multi-agent engineering research harness that spins up competing A
 ## Why V3 Replaced V2 (How Real 3D OpenFOAM CFD + 3D FEA Caught Critical Blindspots)
 
 In V2, our analytical drag curve rewarded sparse ~40%-covered vanes starting at `0.68`, and our 4-notch collar hid high assembly hoop tension. Running **real 3D OpenFOAM CFD, 3D FEA, and PrusaSlicer G-code** caught all three immediately:
-- **OpenFOAM CFD caught the sparse-vane exploit:** V2 sparse-crown STLs dropped to $C_D = 0.248$ (PETG) and $0.334$ (PP) in real 3D airflow (vs. `0.580` for our Yonex Aerosensa 50 twin!) — they would have flown like darts IRL. Switching to **V3 dense overlapping feather crowns** lifted real 440k-cell OpenFOAM drag to **$C_D = 0.683$ (0.40 mm PP)**, **$0.696$ (0.40 mm PETG)**, and **$0.599$ (0.25 mm Precision PP — within 3% of Aerosensa 50!)** with **5–7× higher spin torque**!
+- **OpenFOAM CFD caught the sparse-vane exploit:** V2 sparse-crown STLs dropped to $C_D = 0.248$ (PETG) and $0.334$ (PP) in real 3D airflow (vs. `0.580` for our Yonex Aerosensa 50 twin!), meaning they would have flown like darts IRL. Switching to **V3 dense overlapping feather crowns** lifted real 440k-cell OpenFOAM drag to **$C_D = 0.683$ (0.40 mm PP)**, **$0.696$ (0.40 mm PETG)**, and **$0.599$ (0.25 mm Precision PP, within 3% of Aerosensa 50!)** with **5–7× higher spin torque**!
 - **3D FEA caught collar cracking during hand snap-assembly:** V2's short 2.2 mm relief notches took `815–1,190 N` (`4.2–4.5%` strain > PETG yield). Redesigning to **slender low-camber cantilever snap-fingers** slashed real 3D FEA thumb insertion force to **24.9 N (PP)** and **43.0 N (PETG)** at **0.46–0.48% strain** (6.5× below PETG yield) with **0.000 mm³ solid clash**.
 - **PrusaSlicer 2.9.7 caught thin 1.6-layer hoops & exact gyroid nose mass:** V3 enforces `hoop_fused_layers >= 2.27` (3 fused layers at `0.20–0.22 mm` layer height), `Random` skirt seams (`0.02 mm` XY balance), and centers **actual PrusaSlicer extruded mass** at **5.07–5.31 g**.
 
@@ -25,7 +25,7 @@ In V2, our analytical drag curve rewarded sparse ~40%-covered vanes starting at 
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Hard Analytical + CAD Gates** | Benchmark | Benchmark | **21/21 PASS (84.08)** | 19/21 *(PETG density CG)* | 20/21 *(0.25mm time cost)* |
 | **Materials (Zero Glue)** | Goose Feather + Cork | PA66 Nylon + Cork | **TPU 98A Nose + PP Skirt** | **TPU 98A Nose + PETG Skirt** | **TPU 98A Nose + PP (16-rib)** |
-| **OpenFOAM 3D CFD $C_D$ (~440k cells)** | **`0.580`** *(473k cells)* | `~0.54` *(molded)* | **`0.683`** *(439k cells, PASS)* | **`0.696`** *(437k cells, PASS)* | **`0.599`** *(460k cells — AS-50 match!)* |
+| **OpenFOAM 3D CFD $C_D$ (~440k cells)** | **`0.580`** *(473k cells)* | `~0.54` *(molded)* | **`0.683`** *(439k cells, PASS)* | **`0.696`** *(437k cells, PASS)* | **`0.599`** *(460k cells, AS-50 match!)* |
 | **OpenFOAM 3D Spin Torque $M_z$** | **`0.00422 N·m`** | `~0.0020 N·m` | **`0.00521 N·m`** *(PASS)* | **`0.00527 N·m`** *(PASS)* | **`0.00385 N·m`** *(PASS)* |
 | **PrusaSlicer 2.9.7 Real Mass** | 5.16 g | 5.27 g | **`5.071 g`** *(PASS, 2.32 hoopL)* | **`5.306 g`** *(PASS, 2.27 hoopL)* | **`5.112 g`** *(PASS, 2.50 hoopL)* |
 | **3D FEA Smash SF / Snap Force** | Ref | Ref | **`2.87 SF` / `24.9 N` (`0.46%` ε)** | **`2.99 SF` / `43.0 N` (`0.48%` ε)** | **`2.95 SF` / `30.5 N` (`0.60%` ε)** |
@@ -33,7 +33,7 @@ In V2, our analytical drag curve rewarded sparse ~40%-covered vanes starting at 
 | **BWF Speed Clear / RMSE vs AS-50** | 12.73 m / 0.00 m | 14.43 m / 0.67 m | **12.645 m / `3.29 cm`** | **12.644 m / `3.33 cm`** | **12.687 m / `1.83 cm`** |
 | **Buckling Speed / Flip / Damping** | 108 m/s / 17.2 ms / 0.257 | 50 m/s / 21.2 ms / 0.159 | **117.5 m/s / 18.4 ms / 0.220** | **99.0 m/s / 20.1 ms / 0.146** | **101.7 m/s / 17.5 ms / 0.227** |
 | **Cold-Gym (10°C) Smash Fatigue** | 50 smashes | 154 *(548 @ 25°C)* | **25,000+ smashes** *(26.6× mishit)* | **3,976 smashes** *(4.5× mishit)* | **25,000+ smashes** *(22.1× mishit)* |
-| **All-In Unit Cost (incl. real print time)** | \$3.60 | \$2.20 (₹185) | **\$0.219 (₹18.40) — 10.04× cheaper** | **\$0.171 (₹14.37) — 12.86× cheaper** | \$0.265 (₹22.22) — 8.32× cheaper |
+| **All-In Unit Cost (incl. real print time)** | \$3.60 | \$2.20 (₹185) | **\$0.219 (₹18.40), 10.04× cheaper** | **\$0.171 (₹14.37), 12.86× cheaper** | \$0.265 (₹22.22), 8.32× cheaper |
 
 > **Honest engineering note on Single-Spool TPU 98A & `+5%` Cost:** We also evaluated a **Single-Spool 2-Piece TPU 98A** track (`v3_tpu98_geod16_5h_bal`, zero second spool): it passed PrusaSlicer (`5.336 g`), 3D FEA (`2.49 SF`, `2.2 N` snap), and OpenFOAM CFD ($C_D = 0.654$), proving printability, but TPU 98A's higher density (`1.22 g/cm³`) and lower modulus (`115 MPa`) prevent it from beating Mavis 350 on flip/damping/recovery. On `v3_pp04_champion`, every mass/aero/FEA/durability check passes at both `-5%` and `+5%` unmasked tolerances, while `+5%` extra plastic nudges unit cost from `$0.219` (`10.04×` vs `$2.20`) to `$0.232` (`9.5×` vs `$2.20`, still `13×` cheaper than US/EU `$3.00` retail).
 
@@ -66,16 +66,16 @@ Every deliverable folder includes `speed_codes_green_blue_red.json` tuned so BWF
 
 ## Quick 3D Print, Snap-Assembly & IRL Testing Guide
 
-> **Read [IRL_TESTING.md](IRL_TESTING.md) before your first court test!** Always slice the **separate single-material `.3mf` plates** (1-up or 4-up batch — all fit a 180×180 mm mini bed).
+> **Read [IRL_TESTING.md](IRL_TESTING.md) before your first court test!** Always slice the **separate single-material `.3mf` plates** (1-up or 4-up batch; all fit a 180×180 mm mini bed).
 
 1. **Slicer Settings (OrcaSlicer / Bambu Studio / PrusaSlicer 2.8+):**
    - Nozzle: `0.40 mm` | Layer height: `0.22 mm` | Wall generator: **`Arachne`** *(mandatory so 0.34 mm single-wall vanes slice cleanly!)* | Supports: **NONE**.
    - **Skirt Z-Seam:** Set **`Seam Position = Random`** so seam mass never creates a hook/corkscrew flight bias!
    - **Elephant Foot Compensation:** `0.15 mm`.
    - **TPU Nose Dome:** Enable **Variable Layer Height (`0.10–0.12 mm`)** on the top 4 mm of the rounded dome crown for smooth multifilament string slide.
-2. **Plate 1 — Nose (`*_nose_print_plate.3mf` or `*_batch4_plate.3mf`):**
+2. **Plate 1: Nose (`*_nose_print_plate.3mf` or `*_batch4_plate.3mf`):**
    - Material: **TPU 98A** (`230°C` / `50°C` textured PEI + light glue stick release), `2 walls`, `4 top / 3 bottom shells`, **Gyroid infill** per speed-code table above (`9.3%` Blue default on PP edition, `8.0%` on PETG edition).
-3. **Plate 2 — Skirt (`*_skirt_conical_print_plate.3mf` or `*_batch4_plate.3mf`):**
+3. **Plate 2: Skirt (`*_skirt_conical_print_plate.3mf` or `*_batch4_plate.3mf`):**
    - **PP Edition:** `235°C` / `85°C` on **clear polypropylene packing tape** (3M Scotch shipping tape applied smoothly to bed), `4 mm outer brim`, `2 walls`, `100% infill`.
    - **PETG Edition:** `245–250°C` / `75°C` standard textured PEI (dry filament first!), `3 mm outer brim`, `40–60%` fan on lower stems (`Z < 32 mm`) for max Z-layer fusion, `100%` fan on upper crown/hoops.
 4. **Tool-Free Snap Assembly & Weight Verification:**
