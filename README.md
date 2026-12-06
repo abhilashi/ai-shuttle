@@ -1,5 +1,7 @@
 # AI Shuttle Designer: V3 Full-Stack Digital Twin (3D OpenFOAM CFD + 3D FEA + PrusaSlicer G-Code)
 
+![AI Shuttle Designer V3 Certified Family Studio Render](docs/renders/v3_family_studio_lineup.png)
+
 An autonomous multi-agent engineering research harness that spins up competing AI architects, specialists, continuous optimizers, and an **Adversarial Red-Team Critic** in a closed loop until it designs, certifies, and exports a **3D-printable badminton shuttlecock** that beats the **Yonex Mavis 350** on **aerodynamics**, **durability**, and **≥ 10× lower cost**, verified across **five independent physics & manufacturing engines** before printing a single gram of plastic:
 
 1. **6-Core ARM64 OpenFOAM `kOmegaSST` 3D Navier-Stokes CFD** (~440k cells directly on the exported `.stl`)
@@ -39,15 +41,21 @@ In V2, our analytical drag curve rewarded sparse ~40%-covered vanes starting at 
 
 ---
 
-## Visual CAD & Multi-Physics Verification (V3 Dense-Crown Champions)
+## High-Fidelity Studio PBR Renders & Multi-Physics Verification
+
+All 3D renders below are physically-based (PBR + SSAO) studio renders generated directly from the exact exported watertight `.stl` meshes via [shuttle_lab/render_studio.py](shuttle_lab/render_studio.py) (zero AI hallucination).
 
 ### 1. V3 Flagship 0.40 mm Dense-Crown PP (`deliverables/v3_flagship_pp_04mm/`)
-![V3 Flagship PP CAD Views](deliverables/v3_flagship_pp_04mm/renders/v3_pp04_champion_cad.png)
+![V3 Flagship PP Studio Quad Inspection](docs/renders/v3_pp04_studio_quad.png)
+![V3 Flagship PP Studio Hero](docs/renders/v3_pp04_studio_hero.png)
 ![V3 Flagship PP Physics Dashboard](deliverables/v3_flagship_pp_04mm/renders/v3_pp04_champion_physics.png)
 
 ### 2. V3 Easy-PEI 0.40 mm Dense-Crown PETG (`deliverables/v3_easy_petg_04mm/`)
-![V3 Easy-PEI PETG CAD Views](deliverables/v3_easy_petg_04mm/renders/v3_petg04_champion_cad.png)
+![V3 Easy-PEI PETG Studio Quad Inspection](docs/renders/v3_petg04_studio_quad.png)
 ![V3 Easy-PEI PETG Physics Dashboard](deliverables/v3_easy_petg_04mm/renders/v3_petg04_champion_physics.png)
+
+### 3. V3 Precision 0.25 mm Ultra-Feather PP (`deliverables/v3_precision_pp_025mm/`, OpenFOAM $C_D = 0.599$ AS-50 Match)
+![V3 Precision 0.25mm PP Studio Quad Inspection](docs/renders/v3_pp025_studio_quad.png)
 
 ---
 
