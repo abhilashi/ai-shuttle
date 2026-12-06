@@ -72,9 +72,16 @@ Every deliverable folder includes `speed_codes_green_blue_red.json` tuned so BWF
 
 ---
 
-## Quick 3D Print, Snap-Assembly & IRL Testing Guide
+## Hardware Needed, Snap-Fit Assembly & IRL Testing
 
-> **Read [IRL_TESTING.md](IRL_TESTING.md) before your first court test!** Always slice the **separate single-material `.3mf` plates** (1-up or 4-up batch; all fit a 180×180 mm mini bed).
+> **New to printing these?** Start with:
+> - **[HARDWARE_AND_ASSEMBLY.md](HARDWARE_AND_ASSEMBLY.md)**: Complete verified hardware & filament shopping links, bench flatlay overview, 3-step zero-glue snap-assembly guide, and pull-test verification.
+> - **[IRL_TESTING.md](IRL_TESTING.md)**: 6 reproducible court & 240 fps slow-mo tests plus real-world troubleshooting tips.
+
+![Complete 3D-Printing Hardware Kit](docs/renders/hardware_kit_overview.jpg)
+![3-Step Exact-STL Cantilever Snap-Fit Assembly Guide](docs/renders/v3_snap_assembly_guide.png)
+
+> Always slice the **separate single-material `.3mf` plates** (1-up or 4-up batch; all fit a 180×180 mm mini bed).
 
 1. **Slicer Settings (OrcaSlicer / Bambu Studio / PrusaSlicer 2.8+):**
    - Nozzle: `0.40 mm` | Layer height: `0.22 mm` | Wall generator: **`Arachne`** *(mandatory so 0.34 mm single-wall vanes slice cleanly!)* | Supports: **NONE**.
