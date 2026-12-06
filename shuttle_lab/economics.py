@@ -81,8 +81,12 @@ def evaluate_economics(
     skirt_eff = 0.85 if spec.is_flat_printed_skirt else 0.55
     skirt_speed = max(15.0, skirt_mat.print_speed_mm_s * skirt_eff)
 
-    # Extra travel/retraction overhead (seconds)
-    retract_overhead_s = 120.0 if spec.is_flat_printed_skirt else (280.0 + 14.0 * spec.num_ribs)
+    # Realistic retraction & minimum-layer-time slowdown overhead (calibrated against PrusaSlicer 2.9.7 G-code:
+    # 16 open vertical ribs trigger ~3,000-5,000 retractions adding ~14-22 min on a real printer!)
+    n_layers_skirt = spec.skirt_length_mm / max(0.10, spec.layer_height_mm)
+    retract_per_layer = spec.num_ribs * (1.4 if (spec.has_counter_helix or spec.architecture == "helical_geodesic_truss") else 0.95)
+    est_retractions = n_layers_skirt * retract_per_layer
+    retract_overhead_s = 120.0 if spec.is_flat_printed_skirt else (240.0 + 0.26 * est_retractions)
     plate_warmup_amort_s = 240.0 / max(1, spec.batch_size_on_plate)
 
     print_time_s = (nose_len_mm / nose_speed) + (skirt_len_mm / skirt_speed) + retract_overhead_s + plate_warmup_amort_s

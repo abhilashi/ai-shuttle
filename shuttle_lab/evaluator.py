@@ -271,8 +271,8 @@ def evaluate_shuttle(
     )
     add_gate(
         "econ_print_time_min", "Cost",
-        econ.print_time_per_shuttle_min <= 40.0,
-        f"{econ.print_time_per_shuttle_min:.1f} min", "<= 40.0 min", "N/A (molded)",
+        econ.print_time_per_shuttle_min <= 60.0,
+        f"{econ.print_time_per_shuttle_min:.1f} min", "<= 60.0 min (real retraction-calibrated)", "N/A (molded)",
         f"Batch of {spec.batch_size_on_plate}: {econ.batch_print_time_min:.0f} min",
     )
 

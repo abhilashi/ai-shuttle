@@ -1,14 +1,12 @@
 # IRL Testing Protocol & Real-World Troubleshooting Guide
 
-> **Be honest about simulation vs. reality:** Our physics engine models coupled aero-elastic skirt contraction/buckling, 6-DOF flight trajectories, Timoshenko shell smash stresses, and `manifold3d` watertight CAD — **not** full transient 3D Large-Eddy-Simulation (LES) CFD or physical wind-tunnel testing. Every 3D-printed shuttlecock MUST be validated on a real badminton court against a fresh **Yonex Mavis 350** and/or **Yonex Aerosensa 50** to close the **sim-to-real gap**.
-
-This guide gives you a **step-by-step IRL test protocol** (using only a `0.01 g` scale, a smartphone with 240 fps slow-motion video, and a standard badminton court) plus every real-world issue you are likely to hit when printing and playing — and how to fix each one!
+> **What V3 verified digitally vs. what still requires a real court:** Our V3 release is verified across **five real digital engines** — 440k-cell 3D OpenFOAM $k\text{-}\omega$ SST CFD ($C_D = 0.683\text{–}0.696$, $M_z = 0.0052\text{ N}\cdot\text{m}$), real PrusaSlicer 2.9.7 Arachne G-code (`5.07–5.31 g`, `2.3+` fused hoop layers), 50k-tetrahedron 3D solid FEA (`25–43 N` cantilever hand snap-in, `2.9×` 3D smash SF, `1.0–1.2 mm` dome compression), and unmasked ±5% extrusion audits. Still, **steady RANS CFD + static FEA cannot replace live transient 3D FSI, real Z-layer polymer weld quality on your specific spool, or real string-bed feel**. Use these 6 court tests against a fresh **Yonex Mavis 350** and/or **Yonex Aerosensa 50** to close the final sim-to-real loop!
 
 ---
 
 ## Part 1: How to Test This Shuttlecock IRL (6 Reproducible Tests)
 
-Print at least **2 shuttles** from either `deliverables/easy_print_petg/` (start here!) or `deliverables/flagship_pp_geodesic/`, plus bring **1 fresh Yonex Mavis 350** (and ideally **1 fresh Yonex Aerosensa 50** feather shuttle) as your physical A/B controls.
+Print at least **2 shuttles** from `deliverables/v3_flagship_pp_04mm/` (best overall, 21/21 gates) or `deliverables/v3_easy_petg_04mm/` (easiest PEI print, \$0.17/shuttle), plus bring **1 fresh Yonex Mavis 350** (and ideally **1 fresh Yonex Aerosensa 50** feather shuttle) as your physical A/B controls.
 
 ### Test 1 — Bench Mass, Split Weight & CG Balance Check (2 min)
 - **Equipment:** `0.01 g` kitchen/jeweler scale + ruler/knife edge.
@@ -63,11 +61,12 @@ Print at least **2 shuttles** from either `deliverables/easy_print_petg/` (start
 
 Below are the **8 most likely physical failure modes and sim-to-real discrepancies** — documented upfront so builders don't waste filament or blame their printer.
 
-### 1. Real-World Flight Speed / Drag Calibration Gap (Most Likely First-Print Issue!)
-- **What may happen:** Our semi-empirical aerodynamic model predicts bullseye 12.64 m BWF clear with `vane_chord_coverage ≈ 0.40–0.42` + flared `68 mm` tip diameter. In real turbulent 3D flow, open gaps between narrow vanes may bleed **more air** than predicted, causing the shuttle to fly **10–25% too fast / too far** (sailing past the back line) OR layer-line roughness + tiny retraction stringing wisps could increase drag and make it fly **too slow/short**.
+### 1. Real-World Flight Speed Calibration (Higher Drag vs. Fast Air / Altitude)
+- **What may happen:** Our V3 dense-crown blades (`96%` coverage) achieved **real 440k-cell OpenFOAM $C_D = 0.683\text{–}0.696$** (higher bluff drag than Aerosensa 50's `0.580`, compensated by a compact `58.9–60.0 mm` tip diameter so $C_D \cdot S$ matches feather!). Depending on your local gym temperature, altitude (e.g., Bengaluru's 920 m elevation has ~10% lower air density!), or tiny retraction wisps adding extra drag, your first prototype may land `0.3–0.8 m` short or long of the BWF zone.
 - **How to fix immediately:**
-  - **If it flies slightly long/fast (+0.3 to +1.0 m):** Lower nose gyroid infill by `2–4%` (reducing mass ~0.2–0.3 g lowers terminal speed!) OR bump `vane_chord_coverage` from `0.40 → 0.55–0.65` in `winner_spec.json` and re-export STL via `harness.cli eval --export` (takes 2 seconds!).
-  - **If it flies short/slow:** Clean retraction wisps cleanly off the ribs (stringing kills flight speed!), check weight on a 0.01 g scale, or increase nose infill by `+2%`.
+  - Check `speed_codes_green_blue_red.json` in your deliverable folder!
+  - **If it flies slightly short/slow:** Increase TPU nose gyroid infill by **`+2–3%`** (adds ~0.18 g forward weight, speeding it up cleanly AND improving turnover!) and remove any retraction stringing hairs.
+  - **If it flies slightly long/fast (e.g. high altitude or hot humid gym):** Drop nose infill to `8%` or scale skirt XY slightly (`102–103%`, widening tip diameter ~1.5 mm) — or edit `winner_spec.json` and regenerate STLs in 2 seconds via `harness.cli eval --export`.
 
 ### 2. Retraction Stringing ("Spiderwebbing") Across the 16 Open Ribs
 - **What may happen:** Printing 16 isolated 0.4–1.0 mm vertical ribs generates **thousands of tiny travel hops**. Slightly damp PETG or TPU 98A will bridge hair-like strings across every gap, adding phantom weight and wildly distorting drag/spin.

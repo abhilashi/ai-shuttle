@@ -7,8 +7,10 @@ __pycache__/
 .DS_Store
 
 # Heavy intermediate multi-agent search artifacts (reproducible from ledger.jsonl + CLI)
+.tmp_cfd/
 experiments/cad/
 experiments/renders/
 experiments/reports/
 experiments/round_*_candidate/
+experiments/v3_verify/
 experiments/best_report.json

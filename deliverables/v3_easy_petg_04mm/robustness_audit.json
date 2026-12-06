@@ -1,0 +1,42 @@
+{
+  "robustness_passed": false,
+  "unmasked_all_7_param": true,
+  "scenarios": {
+    "nominal": {
+      "scenario_safe": false,
+      "mass_g": 5.152,
+      "clear_m": 12.644,
+      "drop_deg": 80.12,
+      "buckle_ms": 99.03,
+      "pitch_damping": 0.146,
+      "fatigue_min": 3976,
+      "snap_sf": 2.62,
+      "clash_mm3": 0.0,
+      "cost_usd": 0.1711
+    },
+    "under_extrusion_minus5pct_all7p": {
+      "scenario_safe": false,
+      "mass_g": 4.903,
+      "clear_m": 12.165,
+      "drop_deg": 80.39,
+      "buckle_ms": 88.99,
+      "pitch_damping": 0.142,
+      "fatigue_min": 1710,
+      "snap_sf": 2.56,
+      "clash_mm3": 0.0,
+      "cost_usd": 0.1637
+    },
+    "over_extrusion_plus5pct_all7p": {
+      "scenario_safe": false,
+      "mass_g": 5.487,
+      "clear_m": 13.291,
+      "drop_deg": 79.78,
+      "buckle_ms": 110.07,
+      "pitch_damping": 0.145,
+      "fatigue_min": 5650,
+      "snap_sf": 2.66,
+      "clash_mm3": 0.0,
+      "cost_usd": 0.1807
+    }
+  }
+}

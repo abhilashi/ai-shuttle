@@ -1,0 +1,47 @@
+{
+  "design_id": "v3_petg04_champion",
+  "architecture": "two_piece_conical_snap",
+  "recommended_slicers": [
+    "OrcaSlicer 2.x",
+    "Bambu Studio",
+    "PrusaSlicer 2.8+"
+  ],
+  "nozzle_diameter_mm": 0.4,
+  "layer_height_mm": 0.22,
+  "wall_generator": "Arachne (IMPORTANT: enables crisp variable-width thin feather ribs & vanes!)",
+  "detect_thin_walls": true,
+  "supports": "NONE (100% self-supporting <= 42 deg overhangs)",
+  "nose_part_settings": {
+    "material": "TPU 98A / 55D (High-Stiffness Elastomer)",
+    "orientation": "Collar-down (flat collar face on build plate, dome rising upward)",
+    "nozzle_temp_c": 230,
+    "bed_temp_c": 50,
+    "wall_loops": 2,
+    "top_shell_layers": 4,
+    "bottom_shell_layers": 3,
+    "sparse_infill_pattern": "Gyroid",
+    "sparse_infill_density_pct": 8.0,
+    "target_part_weight_g": 1.97,
+    "outer_brim_mm": 0.0
+  },
+  "skirt_part_settings": {
+    "material": "PETG (Standard Copolyester)",
+    "orientation": "Collar-down (narrow collar ring on build plate, flaring upward at ~19 deg)",
+    "nozzle_temp_c": 240,
+    "bed_temp_c": 75,
+    "wall_loops": 2,
+    "sparse_infill_density_pct": 100,
+    "infill_angle_note": "Use concentric/aligned perimeters so fibers run continuously along ribs",
+    "cooling_fan_pct": 100,
+    "outer_brim_mm": 3.0,
+    "bed_adhesion_tip": "Clean textured PEI sheet (use light glue stick as release agent for TPU).",
+    "target_part_weight_g": 3.18
+  },
+  "build_plate_warning": "TWO DIFFERENT MATERIALS: Slice nose_print_plate.3mf (or nose_print_batch4_plate.3mf) and skirt_conical_print_plate.3mf (or skirt_conical_print_batch4_plate.3mf) on SEPARATE plates with their respective bed temperatures!",
+  "assembly_instructions": [
+    "1. Print nose (collar-down) and conical skirt (collar-down) \u2014 zero supports needed.",
+    "2. Remove the 3mm skirt brim cleanly with flush cutters or deburring tool.",
+    "3. Press the skirt female snap-collar firmly over the chamfered nose collar until the 360-deg undercut locks flush. Zero glue needed!",
+    "4. Verify total weight on a 0.01g kitchen/jeweler scale (target 4.85-5.35g; fine-tune nose infill +/-2% if needed for your spool)."
+  ]
+}

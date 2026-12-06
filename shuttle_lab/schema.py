@@ -142,13 +142,14 @@ class ShuttleSpec:
         d["hoop_positions_frac"] = pos
         d["vane_start_frac"] = float(min(max(d["vane_start_frac"], 0.22), 0.68))
         d["vane_chord_coverage"] = float(min(max(d["vane_chord_coverage"], 0.35), 0.96))
-        min_vane = 0.20 if d["architecture"] == "flat_origami_living_hinge" else 0.40
+        # Real 0.40mm nozzle with Arachne cleanly prints 0.34mm single-wall vanes (85% nozzle dia)
+        min_vane = 0.20 if d["architecture"] == "flat_origami_living_hinge" else max(0.24, d["nozzle_mm"] * 0.85)
         d["vane_thickness_mm"] = float(min(max(d["vane_thickness_mm"], min_vane), 1.2))
         d["vane_cant_angle_deg"] = float(min(max(d["vane_cant_angle_deg"], 4.0), 28.0))
         d["vane_bleed_porosity"] = float(min(max(d["vane_bleed_porosity"], 0.0), 0.45))
         d["tip_trip_lip_mm"] = float(min(max(d["tip_trip_lip_mm"], 0.0), 1.4))
         d["nozzle_mm"] = float(min(max(d["nozzle_mm"], 0.25), 0.60))
-        d["layer_height_mm"] = float(min(max(d["layer_height_mm"], 0.10), 0.28))
+        d["layer_height_mm"] = float(min(max(d["layer_height_mm"], 0.12), 0.22))
         d["batch_size_on_plate"] = int(min(max(round(d["batch_size_on_plate"]), 1), 16))
         return ShuttleSpec.from_dict(d)
 

@@ -1,0 +1,49 @@
+{
+  "base_design_id": "v3_pp025_12_champion",
+  "speed_codes": [
+    {
+      "speed_code": "Green (Slow / Hot 28C Sea-Level)",
+      "air_density_kg_m3": 1.168,
+      "recommended_nose_gyroid_infill_pct": 8.0,
+      "recommended_skirt_tip_diameter_mm": 61.14,
+      "cad_mass_g": 5.015,
+      "bwf_clear_distance_m": 12.664,
+      "bwf_speed_test_pass": true,
+      "drop_angle_deg": 80.05,
+      "terminal_velocity_ms": 6.382
+    },
+    {
+      "speed_code": "Blue (Medium / Standard 20C Sea-Level)",
+      "air_density_kg_m3": 1.204,
+      "recommended_nose_gyroid_infill_pct": 9.3,
+      "recommended_skirt_tip_diameter_mm": 60.8,
+      "cad_mass_g": 5.104,
+      "bwf_clear_distance_m": 12.656,
+      "bwf_speed_test_pass": true,
+      "drop_angle_deg": 80.06,
+      "terminal_velocity_ms": 6.379
+    },
+    {
+      "speed_code": "Red (Fast / Cold 10C Sea-Level)",
+      "air_density_kg_m3": 1.247,
+      "recommended_nose_gyroid_infill_pct": 11.4,
+      "recommended_skirt_tip_diameter_mm": 60.8,
+      "cad_mass_g": 5.259,
+      "bwf_clear_distance_m": 12.607,
+      "bwf_speed_test_pass": true,
+      "drop_angle_deg": 80.08,
+      "terminal_velocity_ms": 6.363
+    },
+    {
+      "speed_code": "High-Altitude (~920m e.g. Bengaluru / Denver, 22C)",
+      "air_density_kg_m3": 1.095,
+      "recommended_nose_gyroid_infill_pct": 8.0,
+      "recommended_skirt_tip_diameter_mm": 63.18,
+      "cad_mass_g": 5.065,
+      "bwf_clear_distance_m": 12.73,
+      "bwf_speed_test_pass": true,
+      "drop_angle_deg": 80.01,
+      "terminal_velocity_ms": 6.402
+    }
+  ]
+}

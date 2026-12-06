@@ -13,9 +13,12 @@ import json
 import sys
 from pathlib import Path
 
+from shuttle_lab.cfd_openfoam import run_openfoam_cfd
 from shuttle_lab.evaluator import evaluate_shuttle, save_report_json
+from shuttle_lab.fea_3d import run_3d_fea_audit
 from shuttle_lab.materials import MATERIALS
 from shuttle_lab.schema import ShuttleSpec
+from shuttle_lab.slicer_verify import verify_with_real_slicer
 
 from .ledger import ExperimentLedger
 from .optimizer import refine_spec_locally, run_manufacturing_robustness_audit
@@ -227,6 +230,56 @@ def cmd_export_winner(args: argparse.Namespace) -> None:
     }, indent=2))
 
 
+def cmd_verify_v3(args: argparse.Namespace) -> None:
+    """Run FULL V3 Triple-Physics Verification: 21-gate CAD + Real PrusaSlicer G-Code + 3D Solid FEA + optional OpenFOAM CFD!"""
+    from dataclasses import asdict
+    exp_dir = Path(args.experiments_dir)
+    ledger = ExperimentLedger(exp_dir)
+    rep_dict = ledger.load_report(args.design_id)
+    if rep_dict is None:
+        print(f"ERROR: design_id '{args.design_id}' not found.", file=sys.stderr)
+        sys.exit(1)
+
+    spec = ShuttleSpec.from_dict(rep_dict["spec"]).clamp_physical_bounds()
+    v3_cad_dir = exp_dir / "v3_verify" / spec.design_id
+    rep = evaluate_shuttle(spec, run_cad=True, export_dir=v3_cad_dir)
+    aud = run_manufacturing_robustness_audit(spec)
+
+    # Identify exported nose & skirt STLs
+    ef = rep.cad["exported_files"]
+    nose_stl = Path(ef.get("nose_print_stl", ""))
+    skirt_stl = Path(ef.get("skirt_conical_print_stl", ef.get("skirt_flat_print_stl", "")))
+    asm_stl = Path(ef["assembled_preview_stl"])
+
+    slicer_rep = verify_with_real_slicer(spec, nose_stl, skirt_stl) if (nose_stl.exists() and skirt_stl.exists()) else None
+    fea_rep = run_3d_fea_audit(spec, nose_stl, skirt_stl) if (nose_stl.exists() and skirt_stl.exists()) else None
+    cfd_rep = None
+    if args.cfd:
+        cfd_rep = run_openfoam_cfd(asm_stl, spec.design_id, spec.skirt_tip_diameter_mm, airspeed_ms=15.0, n_iters=180, n_procs=6)
+
+    v3_all_pass = (
+        rep.passed_all_gates
+        and aud["robustness_passed"]
+        and (slicer_rep is not None and slicer_rep.slicer_pass)
+        and (fea_rep is not None and fea_rep.fea_pass)
+        and (cfd_rep is None or (cfd_rep.cfd_ok and cfd_rep.converged and cfd_rep.cd_total >= 0.50 and abs(cfd_rep.spin_torque_nm) >= 0.0020))
+    )
+
+    out = {
+        "design_id": spec.design_id,
+        "v3_all_pass": v3_all_pass,
+        "gates_passed": f"{rep.gates_passed_count}/{rep.gates_total_count}",
+        "composite_score": rep.composite_score,
+        "failed_gates": rep.failed_gates,
+        "robustness_passed": aud["robustness_passed"],
+        "slicer_report": asdict(slicer_rep) if slicer_rep else None,
+        "fea_3d_report": asdict(fea_rep) if fea_rep else None,
+        "cfd_openfoam_report": asdict(cfd_rep) if cfd_rep else None,
+    }
+    (v3_cad_dir / "v3_full_certification.json").write_text(json.dumps(out, indent=2))
+    print(json.dumps(out, indent=2))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="AI Shuttle Designer Research Harness CLI")
     parser.add_argument("--experiments-dir", default="experiments", help="Path to experiments directory")
@@ -265,6 +318,11 @@ def main() -> None:
     p_exp.add_argument("--design-id", default=None)
     p_exp.add_argument("--out-dir", default="deliverables")
     p_exp.set_defaults(func=cmd_export_winner)
+
+    p_v3 = sub.add_parser("verify-v3", help="Run full V3 verification: 21 gates + PrusaSlicer G-Code + 3D FEA + optional OpenFOAM CFD")
+    p_v3.add_argument("--design-id", required=True)
+    p_v3.add_argument("--cfd", action="store_true", help="Also run 6-core ARM64 OpenFOAM 3D RANS CFD (~60s)")
+    p_v3.set_defaults(func=cmd_verify_v3)
 
     args = parser.parse_args()
     args.func(args)
