@@ -10,6 +10,45 @@ An autonomous multi-agent engineering research harness that spins up competing A
 4. **21-Gate Coupled Aero-Elastic / 4-Stroke Flight / 10°C Cold-Gym Fatigue / Unit Economics Verifier**
 5. **Unmasked All-7-Parameter ±5% Extrusion Tolerance Audit & Climate/Altitude Speed Codes** (Green / Blue / Red / 920 m High-Altitude)
 
+> **Documentation & Guides:**
+> - **[Full Technical Whitepaper (PDF)](docs/paper/ai_shuttle_whitepaper.pdf)** ([LaTeX Source](docs/paper/ai_shuttle_whitepaper.tex)): First-principles aero-elastic intuitions, governing equations, five-engine verification scorecard, honest V4 roadmap, and 14 FAQs.
+> - **[Hardware & Snap-Assembly Manual](HARDWARE_AND_ASSEMBLY.md)**: Verified printer/filament shopping links, bench kit overview, 3-step zero-glue snap assembly, and pull-test verification.
+> - **[IRL Court Testing Guide](IRL_TESTING.md)**: 6 reproducible on-court & 240 fps slow-mo tests plus real-world troubleshooting.
+
+---
+
+## First-Principles Intuitions: Why This Works Better Than Existing Alternatives
+
+Every existing badminton shuttlecock paradigm hits a specific physical wall. Understanding those three failure mechanisms explains why our V3 architecture simultaneously outperforms synthetic nylon on flight, durability, and cost.
+
+### 1. Why Natural Goose Feather (Yonex Aerosensa 50) Flies Beautifully Yet Dies in 15 Minutes
+Tournament feather shuttles (~\$3.60 each) achieve iconic flight through three physical traits:
+- **Forward Center of Gravity:** ~60% of the 5.0 g mass sits in the dense Portuguese cork base while 16 hollow keratin shafts weigh only ~2.0 g, creating a large static stability margin (`x_CP - x_CG`) that flips the shuttle 180° in ~17 ms with strong pitch damping (`ζ ≈ 0.25`).
+- **Rigid Bluff-Cup Drag (`C_D ≈ 0.58–0.61`):** Keratin is remarkably stiff (`E ≈ 3,200 MPa`), so even in a 70 m/s jump smash the skirt shrinks by `< 1%` and never buckles, keeping `C_D(U)` flat and creating the steep ~80° "aerodynamic wall" drop.
+- **Steady Autorotation:** Sixteen angled feather barbs spin at ~380 RPM at 15 m/s, adding gyroscopic stability and outward centrifugal stiffening.
+- **The fatal flaw:** Keratin is brittle (`ε_break ≈ 4%`). A single off-center racket-frame mishit snaps shafts cleanly, limiting real rallies to 50–90 smashes per \$3.60 birdie.
+
+### 2. Why Injection-Molded Nylon (Yonex Mavis 350) Compromises Flight & Cracks When Cold
+The Yonex Mavis 350 (\$2.20–\$3.30 retail) replaces feathers with a PA66 nylon skirt glued to cork, surviving 4–6× longer than feather but introducing four documented weaknesses:
+- **High-Speed Skirt Compression & Buckling (~50–58 m/s):** Thin molded PA66 ribs (`~0.68 mm`, `E ≈ 950 MPa`) lack a stiff trailing rim hoop. Above ~51 m/s, radial air pressure collapses the skirt by 8–14% into asymmetric oval/square modes, distorting `C_D(U)` by `> 9%` and causing clears to sail past the back line relative to feather.
+- **Sluggish Turnover & Wobble:** Lower vane cant produces weaker spin torque, and flexible skirt lag slows 180° flip to ~21 ms while cutting pitch damping to `ζ ≈ 0.16`, creating visible fishtailing on drives and net tumbles.
+- **Cold-Gym Embrittlement:** PA66 nylon stiffens dramatically in cold winter gyms (10°C), dropping fatigue life to ~150 smashes as thin stems crack near the glue band.
+- **Manufacturing Overhead:** Multi-cavity injection molds, natural cork sourcing, manual adhesive assembly, and sports-retail distribution lock pricing at \$2.20–\$3.30 per shuttle.
+
+### 3. Why Previous 3D-Printed Shuttles (Monolithic TPU) Fail on Court
+Hobbyist single-piece 3D-printed TPU 95A shuttles hit the **Mass-Stiffness Paradox**:
+- Standard TPU 95A is dense (`1.21 g/cm³`) and soft (`E ≈ 45 MPa`). Printing a full-size shuttle at 0.40 mm nozzle width typically produces a 7.5–11 g projectile that drops like a rock and feels rubbery off the strings.
+- Thinning the walls to hit 5.1 g makes soft TPU fold inward below 35 m/s.
+
+### The Core V3 Breakthrough: Decoupling Nose, Structural Skeleton & Drag Crown
+Instead of forcing one polymer to act as cushion, structural truss, and feather-light cup at once, our autonomous harness converged on a **decoupled two-polymer snap-lock architecture** printed support-free on any 180×180 mm desktop printer:
+1. **Tuned Cellular Gyroid Nose (TPU 98A, 9.3% Gyroid Infill):** Replaces cork with a hollow 2-wall TPU 98A hemisphere filled with 9.3% gyroid cellular lattice, independently dialing exact mass (~3.0 g for forward CG), cork-matched bounce (`e = 0.56`, felt hardness ~86A, gentle on 28 lb strings), and 240 N dome stiffness (`1.18 mm` deflection in 3D FEA, zero oil-canning).
+2. **Deep Blade-Ribbed, Tri-Hooped Polypropylene Crown (PP, `0.90 g/cm³`):** Because bending stiffness scales with the *cube* of radial rib depth (`I = w d³ / 12`), pairing ultra-light PP (21% lighter than PA66 nylon, 26% lighter than TPU) with deep 1.15 mm radial blade ribs and three fused anti-buckling hoops raises buckling speed from Mavis 350's **51 m/s** to **117.5 m/s** and cuts 60 m/s radial contraction from **7.9%** down to **0.07%** (verified in 3D FEA).
+3. **Dense Overlapping 0.34 mm Arachne Vanes (17° Cant):** Modern Arachne variable-width slicing prints crisp 0.34 mm single-wall blades on a standard 0.40 mm nozzle. Ten broad overlapping canted blades create a genuine bluff cup (439k-cell OpenFOAM $C_D = 0.683$, spin torque `0.00521 N·m`, 2.5× stronger than Mavis 350) whose centrifugal spin actively resists collapse.
+4. **Living-Hinge Cold-Gym Fatigue Immunity:** Polypropylene is the industrial gold standard for living hinges surviving hundreds of thousands of flex cycles and stays ductile at 10°C. With 4.0 mm root fillets, fatigue life reaches **25,000+ smashes** at both 25°C and 10°C with a **26.6×** frame-mishit survival factor.
+5. **Zero-Glue 10-Finger Cantilever Snap-Lock:** Ten slender low-camber snap-fingers click over a 42° recessed undercut on the TPU nose at **24.9 N** thumb pressure (`0.46%` peak strain in 3D FEA) while resisting 96 N smash inertial pull-out with a **3.23×** safety factor, and skirts are hot-swappable onto reusable noses.
+6. **10×–13× Lower Economics:** 5.1 g of commodity filament (\$0.11–\$0.13) plus brim waste, electricity, and printer amortization totals **\$0.219** (PP, 10.04× cheaper than Mavis 350's \$2.20 floor) or **\$0.171** (PETG, 12.86× cheaper).
+
 ---
 
 ## Why V3 Replaced V2 (How Real 3D OpenFOAM CFD + 3D FEA Caught Critical Blindspots)
@@ -96,6 +135,52 @@ Every deliverable folder includes `speed_codes_green_blue_red.json` tuned so BWF
 4. **Tool-Free Snap Assembly & Weight Verification:**
    - Trim skirt brim cleanly and click the 10–16 compliant cantilever snap-fingers straight over the chamfered TPU 98A nose collar (`~25–43 N` thumb press, zero glue!).
    - Verify assembled weight on a `0.01 g` scale (`5.05–5.15 g` Blue default) and run the 6 court tests in [IRL_TESTING.md](IRL_TESTING.md).
+
+---
+
+## Frequently Asked Questions (FAQ)
+
+1. **Is this shuttlecock legal for official BWF tournaments?**
+   No. BWF tournament rules mandate natural goose or duck feathers for official international play. Our V3 designs comply with BWF Regulation 4 dimensional, weight (`4.74–5.50 g`), and speed-test (`530–990 mm` short of the back boundary line) standards for club play, coaching, and recreational matches, directly targeting the synthetic Yonex Mavis 350 market.
+
+2. **Why not just 3D print the entire shuttlecock in one piece out of TPU?**
+   We evaluated 19 monolithic TPU/PEBA/LW-TPU designs in Round 1 and a dedicated single-spool 2-piece TPU 98A track in V3. Because TPU 98A is both dense (`1.22 g/cm³`) and flexible (`115 MPa` vs. PP's `1,150 MPa`), a skirt stiff enough not to buckle consumes `> 3 g` of TPU, starving the nose of mass, shifting CG rearward, and degrading flip time and pitch damping. Separating a compliant TPU 98A nose from a stiff, ultra-light PP skirt breaks this physics bottleneck.
+
+3. **How can a 3D-printed shuttle really be 10× to 13× cheaper than a Yonex Mavis 350?**
+   A Yonex Mavis 350 retails for \$2.20–\$3.30 per birdie (₹170–240 in India) due to multi-cavity injection-mold amortization, Portuguese cork sourcing, manual assembly, branding, and retail margins. Our shuttle uses `5.1 g` of commodity 1.75 mm filament (\$0.11–\$0.13), 8% brim/purge waste (\$0.01), ~0.11 kWh electricity (\$0.01–\$0.02), and consumer printer depreciation (\$0.04–\$0.06 at \$0.10/hr), totaling **\$0.219** (PP, 10.04× cheaper) or **\$0.171** (PETG, 12.86× cheaper). One \$25–\$28 spool prints roughly 200 shuttles.
+
+4. **Do I need a multi-material printer (like a Bambu AMS) since the nose and skirt use different filaments?**
+   No. Every deliverable folder ships **separate single-material 1-up and 4-up `.3mf` build plates**. Print 4 TPU noses on Plate 1, swap spools manually, print 4 PP or PETG skirts on Plate 2, and snap them together in 5 seconds.
+
+5. **Once snapped together, do the nose and skirt actually stay stuck during a 300 km/h smash without glue?**
+   Yes, when printed within normal `±0.10 mm` XY accuracy. Peak racket impact drives the nose *into* the skirt collar; on rebound and mishits, the 360° recessed undercut barb provides a **3.23× (PP)** and **2.62× (PETG)** safety factor against the ~96 N inertial pull-out load. Always run a 5-second hand tug-and-twist test on your first print: if your printer under-extruded and the click feels loose, nudge nose XY contour compensation by `+0.05–0.10 mm` or add 4 pinpoint drops of flexible adhesive (Shoe Goo / E6000 / flexible gel CA) inside the groove.
+
+6. **Which of the three V3 editions should I print first?**
+   If you have (or can grab) PP filament + clear PP packing tape, start with **`v3_flagship_pp_04mm`** (passes all 21/21 gates, 25,000+ smashes, 24.9 N thumb snap, 117.5 m/s buckling). If you want the cheapest, easiest print on a standard textured PEI plate with filament you likely already own, print **`v3_easy_petg_04mm`** (\$0.171, 12.86× cheaper). If you have a \$10 `0.25 mm` nozzle and want the closest OpenFOAM aerodynamic match to an Aerosensa 50 ($C_D = 0.599$, `1.83 cm` RMSE), try **`v3_precision_pp_025mm`**.
+
+7. **Can I substitute standard TPU 95A or PLA instead of TPU 98A / PP?**
+   **TPU 95A for the nose:** Yes. Raise nose gyroid infill by `+2–3%` to restore crisp cork-like bounce (`e ≈ 0.56`) while keeping assembled weight near `5.10 g`. **PLA for the skirt:** Not recommended for real games. PLA is brittle under high-strain-rate smashes and shatters on frame mishits, though it works fine for a quick visual fit-check prototype.
+
+8. **Why does Polypropylene (PP) require clear packing tape on the print bed?**
+   PP is chemically nonpolar and barely sticks to textured PEI, glass, or standard glue stick. Clear shipping tape (such as 3M Scotch Heavy Duty Packaging Tape) is made of oriented polypropylene film; heated to 80–85°C, molten PP welds thermally to the tape with rock-solid adhesion and zero warping.
+
+9. **Will a 3D-printed TPU nose fray or snap high-tension badminton strings (26–30 lb)?**
+   Our TPU 98A 9.3% gyroid nose has an effective felt hardness of ~86A (close to natural cork's ~82A) and compresses smoothly by `1.18 mm` under 240 N with no hard edges. Enable **Variable Layer Height (`0.10–0.12 mm`)** on the top 4 mm of the nose dome so the crown prints glassy-smooth with zero stair-stepping against thin multifilament strings (like Yonex BG66 Ultimax).
+
+10. **What does it sound and feel like off the racket compared to cork?**
+    TPU 98A at 9–15% gyroid infill delivers a crisp, springy rebound (`e ≈ 0.56` vs. cork's `0.60`), with a slightly deeper acoustic "thump" than leather-wrapped Portuguese cork's sharp "crack." Wrapping a tiny `0.15 g` strip of smooth matte PU/electrical tape over the dome crown further sharpens slide and acoustic snap if desired (lower nose infill by 1–2% to compensate).
+
+11. **Has this been physically flight-tested in a wind tunnel yet, or only digitally simulated?**
+    All results so far are **digital verification** (440k-cell OpenFOAM 3D RANS CFD, 50k-tet 3D FEA, and real PrusaSlicer 2.9.7 G-code), calibrated against published wind-tunnel datasets for Yonex Aerosensa 50 and Mavis 350. Real physical court testing is the essential next milestone; [IRL_TESTING.md](IRL_TESTING.md) documents a 6-test court protocol and a 1-command CLI loop so anyone can calibrate V4 STLs from real court measurements.
+
+12. **What if my first print flies slightly too fast or too slow in my local gym?**
+    Check `speed_codes_green_blue_red.json` inside each deliverable folder. First clean off any fine retraction stringing wisps (stringing adds large phantom drag). If it still flies short, raise nose gyroid infill by `+2%`; if it flies long (common at high altitude like Bengaluru/Denver or hot humid gyms), drop nose infill to `8%` or scale skirt XY by `102–103%` (widening the tip diameter by ~1.5 mm).
+
+13. **Why did V3 switch from 16 sparse ribs (V2) to 10 broad overlapping blades on the 0.40 mm nozzle?**
+    Real OpenFOAM CFD proved that 16 thin ribs with sparse 40% vanes let air blow straight through (`C_D = 0.248`). Packing full 90–96% overlapping vanes onto a 0.40 mm nozzle adds mass; using 10 deeper, wider blade-ribs (`1.28 × 1.15 mm`) saves ~0.4 g of redundant stem mass, cuts retractions by 38%, holds 3D FEA smash safety factor at `2.87`, and lets all 10 broad overlapping blades hit high bluff drag (`C_D = 0.683`) inside the strict 5.1 g BWF weight cap. (On a finer `0.25 mm` nozzle, all 16 classic ribs fit comfortably at `5.11 g`.)
+
+14. **Can I reuse the TPU nose if a skirt eventually wears out or breaks?**
+    Yes. Because the snap-lock uses zero glue, you can gently flex the cantilever fingers open, remove a worn skirt, and click a fresh \$0.08–\$0.11 skirt onto the same intact TPU nose in seconds.
 
 ---
 
