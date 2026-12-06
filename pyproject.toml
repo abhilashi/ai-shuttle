@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-shuttle"
+version = "0.1.0"
+description = "Autonomous multi-agent AI research harness & physics/CAD lab for 3D-printable badminton shuttlecocks."
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+include = ["shuttle_lab*", "harness*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
